@@ -1,108 +1,178 @@
-🎄 Holiday Countdown Card 🥂
+# 🎄 Holiday Countdown Card 🥂
 
-An animated Christmas and New Year's countdown card for Home Assistant. It uses only the built-in Markdown card, so you don't need HACS or any custom cards.
+### A Christmas and New Year's countdown for Home Assistant, now with a live clock and a big 10‑9‑8 finish.
 
-![Christmas tree](tree.png)
+<p align="center">
+  <img src="images/countdown.gif" width="560" alt="The clock counts the last seconds of the year, the last 10 fill the screen, then fireworks and Happy New Year">
+</p>
 
-Animated preview of the Holiday Countdown Card
+It counts down to Christmas with a twinkling tree, celebrates on the day, then switches to champagne and confetti for New Year's. Then it starts over for next year. Once it's set up, you never have to touch it again.
 
-The card counts down to Christmas with a twinkling tree, celebrates on the day, then switches to a champagne-and-confetti countdown to New Year's. Then it starts over for next year. Once it's set up, you never have to touch it again.
+---
 
-✨ Features
-Changes on its own through the season. It knows which holiday is next and switches between them by itself.
-Animated artwork.
-🎄 Christmas tree: the tree sways, the lights twinkle, the star glows and snowflakes fall.
-🥂 New Year's: champagne flutes clink with a sparkle, bubbles rise, streamers sway and confetti falls.
-Works with any setup. It's a plain markdown card using Home Assistant templates, so there's nothing to install from HACS.
-Lightweight. The two SVG files add up to about 13 KB. The animations use plain SVG/CSS with no JavaScript.
-Repeats every year. The year rolls over automatically.
-📅 What it shows
+## 🆕 What's new
 
-All four card states
+### Version 2.0.0 (December 30, 2026)
 
-Date	Artwork	Text
-Jan 2 – Dec 24	🎄 Christmas tree	X days until Christmas
-Dec 25	🎄 Christmas tree	MERRY CHRISTMAS!
-Dec 26 – Dec 31	🥂 Champagne & confetti	X days until New Year's
-Jan 1	🥂 Champagne & confetti	HAPPY NEW YEAR!
+- **Live New Year's clock.** All day on December 31 the card counts down in hours, minutes and **live seconds** (`09:34:50`) instead of just saying "1 day".
+- **Big finish.** The last 10 seconds fill the whole screen: **10… 9… 8…**
+- **Fireworks at midnight** with "Happy New Year!" and the new year, for about 30 seconds.
+- **Try it any time.** Add `?countdown-demo` to your page address to watch the last seconds of the year right now.
+- **Update with `git pull`.** Install it once with `git clone`, then update with one command.
+- Fixed the install steps on this page. They pointed to folders that weren't here.
 
-On the last day of a countdown, "days" becomes "day".
+**Already using the older card?** It keeps working just as it is. To get the live clock and the big finish, follow [Upgrading from version 1](#upgrading-from-version-1).
 
-📦 Installation
-1. Add the images
+---
 
-Download both SVG files from the www/ folder:
+## 📅 What it shows
 
-christmas-tree.svg
-new-year.svg
+<p align="center"><img src="images/all-states.png" width="760" alt="All five looks of the card"></p>
 
-Copy them into your Home Assistant /config/www/ folder. Any of these will do:
+| Date | Artwork | Text |
+|---|---|---|
+| Jan 2 – Dec 24 | 🎄 Christmas tree | **X days until Christmas** |
+| Dec 25 | 🎄 Christmas tree | **MERRY CHRISTMAS!** |
+| Dec 26 – Dec 30 | 🥂 Champagne & confetti | **X days until New Year's** |
+| **Dec 31** | 🥂 Champagne & confetti | **Live clock with seconds** |
+| **Last 10 seconds** | Whole screen | **10, 9, 8 … 1** |
+| **Midnight** | Whole screen | **Fireworks and Happy New Year!** |
+| Jan 1 | 🥂 Champagne & confetti | **HAPPY NEW YEAR!** |
 
-the File editor add-on (use its upload button)
-the Studio Code Server add-on (drag and drop)
-the Samba share add-on (copy them over the network)
+You can still tap and click through the big finish. It never locks your screen.
 
-[!NOTE] If the www folder didn't exist before, create it and restart Home Assistant once. Files in /config/www/ are served at /local/.
+---
 
-To check that it worked, open http://<your-home-assistant>:8123/local/christmas-tree.svg in a browser. You should see the animated tree.
+## 📦 Install
 
-2. Add the card
-Dashboards edited in the UI (most people)
-Open your dashboard and click ✏️ Edit dashboard.
-Click + Add card and choose Manual at the bottom of the list.
-Replace everything in the editor with the contents of holiday-countdown-card.yaml.
-Click Save.
-YAML-mode dashboards (ui-lovelace.yaml)
+### 1. Get the files
 
-Paste the card under any view's cards: list. Indent it so - type: markdown lines up with your other cards:
+You need a terminal on your Home Assistant, such as the **Terminal & SSH** app. Then run:
 
-yaml
-views:
-  - title: Home
-    cards:
-      - type: markdown
-        content: |
-          {% set t = now().date() %}
-          ...
+```bash
+mkdir -p /config/www && cd /config/www && git clone https://github.com/cowboysdude/HA-Christmas-Card.git
+```
 
-Save the file and refresh your browser. YAML dashboards don't need a restart.
+> [!NOTE]
+> If you didn't have a `www` folder before, restart Home Assistant once so it starts using it.
 
-🎨 Customizing
-Change	How
-Image size	Edit width="100" (tree) or width="140" (champagne) in the card
-Text size	<font size="7"> is the largest. Try 5 or 6 for a smaller card
-Images don't change after you edit the SVGs	Change ?v=1 to ?v=2 in the card so browsers fetch the new files
-Different colors	Open the SVGs in any text editor. Colors are standard hex codes like 
-#ff4d4d
-Preview any date
+**No terminal?** Click the green **Code** button at the top of this page, choose **Download ZIP**, and copy the files into `/config/www/HA-Christmas-Card/`.
 
-To see what the card will show on a given day without waiting:
+### 2. Tell Home Assistant about it
 
-Go to Developer Tools → Template.
-Paste the card's content (everything under content: |).
-Replace now().date() with as_datetime('2026-12-25').date(), using whatever date you want to test.
+Go to **Settings → Dashboards → ⋮ (top right) → Resources → Add resource**:
 
-The preview on the right updates as you type.
+- **URL:** `/local/HA-Christmas-Card/holiday-countdown-card.js?v=2.0.0`
+- **Type:** JavaScript module
 
-❓ Troubleshooting
-Problem	Fix
-Broken-image icon instead of the artwork	The SVGs aren't in /config/www/. Check the path, and restart Home Assistant if you just created the www folder
-The artwork shows but doesn't move	Some browsers pause animations when the tab is in the background. Switch to the tab and they'll start again
-The count is off by a day	Check that your time zone is correct in Settings → System → General
-Text is too big on phones	Lower <font size="7"> to 5 or 6
-📁 Repository contents
-├── holiday-countdown-card.yaml   # The card (paste into the Manual card editor)
-├── www/
-│   ├── christmas-tree.svg        # Animated Christmas tree
-│   └── new-year.svg              # Animated champagne, streamers & confetti
-└── images/
-    ├── tree.png                  # Logo / icon
-    ├── preview.gif               # Animated preview
-    └── all-states.png            # All four card states
-🤝 Contributing
+*(Don't see Resources? Turn on **Advanced mode** in your user profile.)*
 
-Ideas for more holidays (Halloween, Thanksgiving, birthdays and so on), new artwork or fixes are welcome. Open an issue or a pull request.
+If your resources are in YAML, add this instead:
 
-📄 License
+```yaml
+lovelace:
+  resources:
+    - url: /local/HA-Christmas-Card/holiday-countdown-card.js?v=2.0.0
+      type: module
+```
+
+### 3. Add the card
+
+Edit your dashboard, click **Add card**, choose **Manual**, and paste:
+
+```yaml
+type: custom:holiday-countdown-card
+```
+
+Save, then refresh your browser with **Ctrl+Shift+R** (Mac: **Cmd+Shift+R**).
+
+### 4. See it in action
+
+Open the page your card is on and add `?countdown-demo` to the end of the address, for example:
+
+```
+http://homeassistant.local:8123/lovelace/home?countdown-demo
+```
+
+It jumps to the last 24 seconds of the year, plays the whole finish, then goes back to normal.
+
+---
+
+## 🔄 Update
+
+```bash
+cd /config/www/HA-Christmas-Card && git pull
+```
+
+Then change the number at the end of the resource URL (`?v=2.0.0`) to the newest version listed under [What's new](#-whats-new), so your browsers load the new file. Refresh each screen with **Ctrl+Shift+R**.
+
+> [!IMPORTANT]
+> Refresh every wall tablet and phone **before** New Year's Eve. A screen that's still running the old page won't show the big finish.
+
+### Upgrading from version 1
+
+Version 1 was a plain Markdown card, so a `git pull` alone can't change the card already on your dashboard.
+
+1. Do the [Install](#-install) steps above.
+2. Delete the old Markdown card from your dashboard.
+
+Would you rather not use JavaScript? The original card is still here in [`holiday-countdown-card.yaml`](holiday-countdown-card.yaml). It counts days only, and needs `christmas-tree.svg` and `new-year.svg` copied straight into `/config/www/`.
+
+---
+
+## 🎨 Settings
+
+None of these are needed.
+
+**On the card:**
+
+| Setting | Default | What it does |
+|---|---|---|
+| `image_width` | `100` tree, `140` champagne | Picture width in pixels |
+| `preview` | none | Pretend it's another date, to see how the card looks. Take it out when you're done |
+
+```yaml
+type: custom:holiday-countdown-card
+image_width: 120
+preview: "2026-12-31 23:59:40"
+```
+
+**On the resource URL**, for the big finish:
+
+| Add to the URL | What it does |
+|---|---|
+| nothing | The big finish shows on whatever page is open |
+| `&finish=card` | Only on a page that has the card on it |
+| `&finish=off` | No big finish, just the card |
+
+**Clock color:** set `countdown-color` in your theme.
+
+---
+
+## ❓ Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| **Custom element doesn't exist** | Refresh with **Ctrl+Shift+R**. Then check that the resource type is **JavaScript module** and that the URL matches your folder name, including capitals |
+| **The picture is missing** | Keep `christmas-tree.svg` and `new-year.svg` in the same folder as the `.js` file |
+| **No big finish** | A page has to be open and showing on the screen at midnight. Refresh it ahead of time |
+| **The time is off** | The card uses the clock of the device it's showing on. Check that device's time and time zone |
+
+---
+
+## 📁 What's in here
+
+| File | What it is |
+|---|---|
+| `holiday-countdown-card.js` | The card |
+| `christmas-tree.svg`, `new-year.svg` | The animated artwork |
+| `holiday-countdown-card.yaml` | The original no-JavaScript card |
+| `images/` | Pictures for this page |
+
+## 🤝 Ideas welcome
+
+More holidays, new artwork or fixes: [open an issue](https://github.com/cowboysdude/HA-Christmas-Card/issues) or a pull request.
+
+## 📄 License
 
 Released under the MIT License. You're free to use, change and share it.
