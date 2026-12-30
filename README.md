@@ -12,6 +12,12 @@ It counts down to Christmas with a twinkling tree, celebrates on the day, then s
 
 ## 🆕 What's new
 
+### Version 2.1.0 (December 30, 2026)
+
+- **Works with the Home Assistant Marketplace.** Add it from a link, and updates show up on their own. See [Install](#-install).
+- **The pictures are built in.** The card is now a single file, so there's nothing else to copy.
+- **New `finish` setting on the card**, so you can turn the big finish off without touching the resource URL.
+
 ### Version 2.0.0 (December 30, 2026)
 
 - **Live New Year's clock.** All day on December 31 the card counts down in hours, minutes and **live seconds** (`09:34:50`) instead of just saying "1 day".
@@ -45,7 +51,21 @@ You can still tap and click through the big finish. It never locks your screen.
 
 ## 📦 Install
 
-### 1. Get the files
+### From the Marketplace (Home Assistant 2026.11 or newer)
+
+1. Go to **Settings → Marketplace** and select **Add from link** (top right).
+2. Enter `cowboysdude/HA-Christmas-Card` and select **Add**. If it asks for a type, choose **Dashboard**.
+3. Open **Holiday Countdown Card** and install it.
+4. Do [step 3](#3-add-the-card) below to put it on your dashboard.
+
+The Marketplace asks you to connect a GitHub account the first time you add something from a link. If you keep your resources in YAML, it shows you the line to add.
+
+> [!NOTE]
+> Already installed it with `git clone`? Stay with that, or remove the old resource first. You only need one of the two.
+
+### With git
+
+#### 1. Get the files
 
 You need a terminal on your Home Assistant, such as the **Terminal & SSH** app. Then run:
 
@@ -58,11 +78,11 @@ mkdir -p /config/www && cd /config/www && git clone https://github.com/cowboysdu
 
 **No terminal?** Click the green **Code** button at the top of this page, choose **Download ZIP**, and copy the files into `/config/www/HA-Christmas-Card/`.
 
-### 2. Tell Home Assistant about it
+#### 2. Tell Home Assistant about it
 
 Go to **Settings → Dashboards → ⋮ (top right) → Resources → Add resource**:
 
-- **URL:** `/local/HA-Christmas-Card/holiday-countdown-card.js?v=2.0.0`
+- **URL:** `/local/HA-Christmas-Card/holiday-countdown-card.js?v=2.1.0`
 - **Type:** JavaScript module
 
 *(Don't see Resources? Turn on **Advanced mode** in your user profile.)*
@@ -72,11 +92,11 @@ If your resources are in YAML, add this instead:
 ```yaml
 lovelace:
   resources:
-    - url: /local/HA-Christmas-Card/holiday-countdown-card.js?v=2.0.0
+    - url: /local/HA-Christmas-Card/holiday-countdown-card.js?v=2.1.0
       type: module
 ```
 
-### 3. Add the card
+#### 3. Add the card
 
 Edit your dashboard, click **Add card**, choose **Manual**, and paste:
 
@@ -86,7 +106,7 @@ type: custom:holiday-countdown-card
 
 Save, then refresh your browser with **Ctrl+Shift+R** (Mac: **Cmd+Shift+R**).
 
-### 4. See it in action
+#### 4. See it in action
 
 Open the page your card is on and add `?countdown-demo` to the end of the address, for example:
 
@@ -100,11 +120,13 @@ It jumps to the last 24 seconds of the year, plays the whole finish, then goes b
 
 ## 🔄 Update
 
+**Installed from the Marketplace?** Update it there. **Installed with git?** Run:
+
 ```bash
 cd /config/www/HA-Christmas-Card && git pull
 ```
 
-Then change the number at the end of the resource URL (`?v=2.0.0`) to the newest version listed under [What's new](#-whats-new), so your browsers load the new file. Refresh each screen with **Ctrl+Shift+R**.
+Then change the number at the end of the resource URL (`?v=2.1.0`) to the newest version listed under [What's new](#-whats-new), so your browsers load the new file. Refresh each screen with **Ctrl+Shift+R**.
 
 > [!IMPORTANT]
 > Refresh every wall tablet and phone **before** New Year's Eve. A screen that's still running the old page won't show the big finish.
@@ -137,13 +159,15 @@ image_width: 120
 preview: "2026-12-31 23:59:40"
 ```
 
-**On the resource URL**, for the big finish:
+**The big finish:** add `finish` to the card.
 
-| Add to the URL | What it does |
+| Setting | What it does |
 |---|---|
 | nothing | The big finish shows on whatever page is open |
-| `&finish=card` | Only on a page that has the card on it |
-| `&finish=off` | No big finish, just the card |
+| `finish: card` | Only on a page that has the card on it |
+| `finish: "off"` | No big finish, just the card |
+
+Each screen picks up the setting the first time it shows the card. You can also put `&finish=card` or `&finish=off` on the end of the resource URL.
 
 **Clock color:** set `countdown-color` in your theme.
 
@@ -154,7 +178,6 @@ preview: "2026-12-31 23:59:40"
 | Problem | Fix |
 |---|---|
 | **Custom element doesn't exist** | Refresh with **Ctrl+Shift+R**. Then check that the resource type is **JavaScript module** and that the URL matches your folder name, including capitals |
-| **The picture is missing** | Keep `christmas-tree.svg` and `new-year.svg` in the same folder as the `.js` file |
 | **No big finish** | A page has to be open and showing on the screen at midnight. Refresh it ahead of time |
 | **The time is off** | The card uses the clock of the device it's showing on. Check that device's time and time zone |
 
@@ -164,9 +187,10 @@ preview: "2026-12-31 23:59:40"
 
 | File | What it is |
 |---|---|
-| `holiday-countdown-card.js` | The card |
-| `christmas-tree.svg`, `new-year.svg` | The animated artwork |
+| `holiday-countdown-card.js` | The card, with the artwork built in |
 | `holiday-countdown-card.yaml` | The original no-JavaScript card |
+| `christmas-tree.svg`, `new-year.svg` | Artwork for the original card |
+| `hacs.json` | Marketplace information |
 | `images/` | Pictures for this page |
 
 ## 🤝 Ideas welcome
@@ -175,4 +199,4 @@ More holidays, new artwork or fixes: [open an issue](https://github.com/cowboysd
 
 ## 📄 License
 
-Released under the MIT License. You're free to use, change and share it.
+Released under the [MIT License](LICENSE). You're free to use, change and share it.
